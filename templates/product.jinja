@@ -101,7 +101,7 @@
                                                         <div class="content">
                                                             <a class="d-flex align-items-center justify-content-center thumb-image-a" data-index="{{ loop.index0 }}"
                                                                style="width: 100%; height: 100%;" >
-                                                                <img src="{{ image.image.medium }}" data-index="{{ loop.index0 }}">
+                                                                <img alt="{{ (image.alt_text or product.name) | e }}" src="{{ image.image.medium }}" data-index="{{ loop.index0 }}">
                                                                 {% if image.provider and image.link %}
                                                                   <img id="video-play-icon" class="play-icon"
                                                                     src="{{ 'video-play.svg' | asset_url }}" alt="play"
@@ -119,7 +119,7 @@
                                         <div class="box-1-1 product-images-empty {% if product.selected_product.media | length > 0 %}d-none{% endif %}">
                                             <div class="content">
                                                 <div class="d-flex" style="width: 100%; height: 100%;">
-                                                    <img src="{{ 'product-img.svg' | asset_url }}" width="100%" height="auto" />
+                                                    <img alt="" src="{{ 'product-img.svg' | asset_url }}" width="100%" height="auto" />
                                                 </div>
                                             </div>
                                         </div>
@@ -285,7 +285,7 @@
                                                 </div>
                                                 <div class="form-notify-me-submit-button-row">
                                                     <button type="button" class="btn btn-primary btn-send-notify" onclick="sendProductNotifyMe()">
-                                                    <img class="send-notify-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
+                                                    <img alt="" class="send-notify-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
                                                     {{ _("Send") }}
                                                     </button>
                                                 </div>
@@ -309,7 +309,7 @@
                                             <button style="margin-bottom: 20px" class="btn btn-add-to-cart" type="button" onclick="productAddToCart()">
                                                 <div class="add-to-cart-icon fa fa-shopping-cart" style="mask: url({{ 'shopping-cart.svg' | asset_url }}) no-repeat center;"></div>
 
-                                                <img class="add-to-cart-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="25" height="25"/>
+                                                <img alt="" class="add-to-cart-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="25" height="25"/>
 
                                         {% if product.preorder_campaign %}{{ _("Preorder now") }}{% else %}{{ _("add to cart") }}{% endif %}
                                             </button>
@@ -321,7 +321,7 @@
                                         <button class="btn btn-buy-now" type="button" onclick="zidProductBuyNow()">
                                             <div class="buy-now-icon" style="mask: url({{ 'buy-now.svg' | asset_url }}) no-repeat center;"></div>
 
-                                            <img class="buy-now-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="25" height="25" />
+                                            <img alt="" class="buy-now-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="25" height="25" />
 
                                             <span>{{ _("Buy now") }}</span>
                                         </button>
@@ -334,7 +334,7 @@
                                                 {% else %}
                                                 <a class="icon-heart-mask" href="{{ url_for('login_page', query_params={"redirect_to": session.path} ) }}"></a>
                                                 {% endif %}
-                                                <img class="loader d-none" src="{{ 'spinner.gif' | asset_url }}" width="20" height="20"/>
+                                                <img alt="" class="loader d-none" src="{{ 'spinner.gif' | asset_url }}" width="20" height="20"/>
                                             </span>
                                         {% endif %}
                                 </div>
@@ -483,7 +483,7 @@
                                                                     <div class="box-1-1">
                                                                         <div class="content">
                                                                             <a data-index="{{ loop.index0 }}" data-link-var-id="{{ variant.id }}" class="d-flex align-items-center justify-content-center" style="width: 100%; height: 100%;" >
-                                                                                <img src="{{ image.image.medium }}" data-image-url="{{ image.image.full_size }}">
+                                                                                <img alt="{{ (image.alt_text or product.name) | e }}" src="{{ image.image.medium }}" data-image-url="{{ image.image.full_size }}">
                                                                             </a>
                                                                         </div>
                                                                     </div>

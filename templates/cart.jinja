@@ -117,7 +117,7 @@
                                             </button>
                                             <button type="button" class="btn btn-sm btn-link gift-card-delete-btn" onclick="deleteGiftCard()" title="{{ _('Delete') }}">
                                                 <span class="icon-trash-alt"></span>
-                                                <img class="delete-gift-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
+                                                <img alt="" class="delete-gift-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
                                             </button>
                                         </div>
                                     </div>
@@ -170,7 +170,7 @@
                                 <div class="d-flex">
                                     <input class="form-control send-coupon" type="text" placeholder="{{ _("Enter discount coupon") }}" />
                                     <button type="button" class="btn btn-primary" onclick="sendCoupon()">
-                                        <img class="send-coupon-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
+                                        <img alt="" class="send-coupon-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
                                     {{ _("Send") }}
                                     </button>
                                 </div>
@@ -183,7 +183,7 @@
                                 <span>{{ cart.coupon.code }}</span>&nbsp;
                                 <a onclick="deleteCoupon()" style="color: inherit; cursor: pointer">
                                     <span class="icon-trash-alt"></span>
-                                    <img class="delete-coupon-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
+                                    <img alt="" class="delete-coupon-progress d-none" src="{{ 'spinner.gif' | asset_url }}" width="15" height="15"/>
                                 </a>
                             </div>
                         {% endif %}

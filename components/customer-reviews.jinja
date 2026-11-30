@@ -19,7 +19,7 @@
                             {% if review.images %}
                             <div class="d-flex review-images-container mt-3 ">
                                 {% for image in review.images %}
-                                        <img src="{{ image.path }}" attr-index={{ loop.index0 }} />
+                                        <img alt="{{ _('Review image') }}" src="{{ image.path }}" attr-index={{ loop.index0 }} />
                                 {% endfor %}
                             </div>
                             {% endif %}
@@ -27,7 +27,7 @@
                             <div class="review-reply-card mt-4">
                                 <div class="d-flex align-items-center">
                                     <span class="icon-account_circle">
-                                        <img src="{{ store.logo }}" />
+                                        <img alt="" src="{{ store.logo }}" />
                                     </span>
                                     <div class="card-name">
                                             <p class="card-name-customer">{{ store.name }}</p>
@@ -37,7 +37,7 @@
                                 {% if review.reply.images %}
                                 <div class="d-flex review-images-container mt-3 ">
                                         {% for image in review.reply.images %}
-                                                <img src="{{ image.path }}" attr-index={{ loop.index0 }} />
+                                                <img alt="{{ _('Review image') }}" src="{{ image.path }}" attr-index={{ loop.index0 }} />
                                         {% endfor %}
                                 </div>
                                 {% endif %}
