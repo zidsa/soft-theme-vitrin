@@ -36,4 +36,9 @@ for (const file of templates) {
   assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /url_for\([^)]*\)\s*\|\s*tojson/, file);
 }
 
+for (const file of templates) {
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  for (const tag of html.match(/<img\b[^>]*>/g) || []) assert.match(tag, /(?:^|\s)alt\s*=/, `${file}: ${tag.replace(/\s+/g, ' ')}`);
+}
+
 console.log('security regressions: ok');

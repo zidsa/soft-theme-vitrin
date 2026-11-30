@@ -355,6 +355,9 @@ msgstr "متبقي %s فقط"
 msgid "Reviews"
 msgstr "المراجعات"
 
+msgid "Review image"
+msgstr "صورة التقييم"
+
 msgid "Rewards"
 msgstr "المكافآت"
 

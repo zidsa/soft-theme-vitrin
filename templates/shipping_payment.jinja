@@ -176,7 +176,7 @@
                                         {% for payment_method in payment_methods %}
                                             {% if payment_method.icons %}
                                                 <div class="d-flex align-items-center justify-content-center payment-method-card">
-                                                    <img src="{{ payment_method.icons[0] }}">
+                                                    <img alt="{{ payment_method.name | e }}" src="{{ payment_method.icons[0] }}">
                                                 </div>
                                             {% endif %}
                                         {% endfor %}
@@ -196,7 +196,7 @@
                                                     <h5 class="card-title-shipping mb-2">{{ store_bank.bank.name }}</h5>
                                                     <div class="d-flex flex-column flex-lg-row align-items-lg-center">
                                                         <div class="bank-image" style="width: 90px;">
-                                                            <img src="{{ store_bank.bank.logo }}" style="width: 100%; height: auto">
+                                                            <img alt="" src="{{ store_bank.bank.logo }}" style="width: 100%; height: auto">
                                                         </div>
                                                         <div class="card-account-details">
                                                             <div class="d-flex shipping-text">
