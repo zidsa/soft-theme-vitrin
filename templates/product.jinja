@@ -3,6 +3,9 @@
 {% block header %} {% include 'header.jinja' %} {% endblock %}
 
 {% block top_links %}
+    {% if product and product.selected_product.media %}
+    <link rel="preload" as="image" href="{{ product.selected_product.media[0].image.large }}" fetchpriority="high">
+    {% endif %}
     <link rel="stylesheet" type="text/css" href="{{ 'ekko-lightbox.css' | asset_url }}" />
 
     <link rel="stylesheet" type="text/css" href="{{ ('product-details.css?v=' ~ ver)  | asset_url }}" />
@@ -52,7 +55,7 @@
                                                                     <div class="content">
                                                                         <a class="image-link"
                                                                            style="display:block; width: 100%; height: 100%;">
-                                                                            <img src="{{ image.image.large }}" class="carousel-img" alt="{{ (image.alt_text or product.name) | e }}">
+                                                                            <img src="{{ image.image.large }}" {% if loop.first %}fetchpriority="high"{% endif %} class="carousel-img" alt="{{ (image.alt_text or product.name) | e }}">
                                                                             {% if image.provider and image.link %}
                                                                                 <img id="main-video-icon"
                                                                                   class="play-icon"
