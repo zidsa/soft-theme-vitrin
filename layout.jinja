@@ -120,9 +120,7 @@
     <link rel="stylesheet" type="text/css" href="{{ 'bootstrap-fixes.css?v=1.11' | asset_url }}" />
 
 
-    <link rel="stylesheet" type="text/css" href="{{ 'jquery-ui.min.css' | asset_url }}"  />
-    <link rel="stylesheet" type="text/css" href="{{ 'jquery-ui.structure.min.css' | asset_url }}"  />
-    <link rel="stylesheet" type="text/css" href="{{ 'jquery-ui.theme.min.css' | asset_url }}"  />
+    <link rel="stylesheet" type="text/css" href="{{ 'jquery-ui.min.css' | asset_url }}" media="print" onload="this.media='all'" />
 
     <link rel="stylesheet" type="text/css" href="{{ 'slick.css' | asset_url }}" />
     <link rel="stylesheet" type="text/css" href="{{ 'slick-theme.css?v=1.08' | asset_url }}" />

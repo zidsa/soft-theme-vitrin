@@ -17,7 +17,7 @@
                                     <img
                                             {% if key == 0 %}
                                                 fetchpriority="high"
-                                            {% else %}
+                                            {% elif key is ge(2) %}
                                                 loading="lazy"
                                             {% endif %}
 
