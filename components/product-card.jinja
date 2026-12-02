@@ -32,7 +32,7 @@
                         {% set positionProductCard = true %}
                         {% include 'vitrin:products/badge.jinja' %}
                    {% endif %}
-                    <img id="product-card-img-{{ product.id }}"
+                    <img id="product-card-img-{{ product.id }}" {% if index is ge(4) %}loading="lazy"{% endif %}
                             {% if product.images or product.videos %}
                                     src="{{ image_url((product.main_image.image.small if product.main_image else 'product-img.svg' | asset_url), w=235, q=85, f='auto') }}"
                              {% else %}
