@@ -51,6 +51,7 @@ for (const file of templates) {
 // INCIDENT-15900: no page draws a jQuery UI widget at load, so its CSS must not block the first paint.
 {
   const layout = fs.readFileSync(path.join(root, 'layout.jinja'), 'utf8');
+  assert.match(layout, /jquery-ui\.min\.css/, 'jQuery UI CSS must still load, deferred');
   for (const tag of layout.match(/<link\b[^>]*jquery-ui[^>]*>/g) || []) assert.match(tag, /media="print" onload="this\.media='all'"/, tag);
   assert.doesNotMatch(layout, /jquery-ui\.(structure|theme)\.min\.css/, 'jquery-ui.min.css already holds structure and theme');
   const cards = fs.readFileSync(path.join(root, 'sections/cards-slider-section.jinja'), 'utf8');
