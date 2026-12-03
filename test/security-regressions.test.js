@@ -60,4 +60,20 @@ for (const file of templates) {
   assert.match(card, /\{% if index is ge\(4\) %\}loading="lazy"\{% endif %\}/, 'product cards past the first row load lazily');
 }
 
+// Removing the last cart item must refresh the header badge, not only show the empty state.
+{
+  const vm = require('node:vm');
+  const src = fs.readFileSync(path.join(root, 'templates/cart.jinja'), 'utf8');
+  const start = src.indexOf('function cartProductsHtmlChanged(');
+  let depth = 0, end = src.indexOf('{', start);
+  for (; end < src.length; end++) { if (src[end] === '{') depth++; else if (src[end] === '}' && --depth === 0) break; }
+  const badgeCalls = [];
+  const jq = () => ({ addClass() { return this; }, removeClass() { return this; }, text() { return this; }, html() { return this; }, css() { return this; } });
+  const ctx = { $: jq, setCartTotalAndBadge: (c) => badgeCalls.push(c), addDeleteProgressImage() {}, sanitizeRenderedUrls() {}, document: { querySelector: () => ({ replaceChildren() {}, appendChild() {} }) } };
+  const body = src.slice(start, end + 1).replace(/\{%.*?%\}true\{%.*?%\}false\{%.*?%\}/g, 'false').replace(/\{%.*?%\}/g, '').replace(/\{\{.*?\}\}/g, '""');
+  vm.runInNewContext(body + '; cartProductsHtmlChanged("", { products_count: 0, cart_items_quantity: 0, products: [] });', ctx);
+  assert.equal(badgeCalls.length, 1, 'empty cart must refresh the header badge');
+  assert.equal(badgeCalls[0].cart_items_quantity, 0);
+}
+
 console.log('security regressions: ok');
