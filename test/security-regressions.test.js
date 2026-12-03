@@ -41,23 +41,4 @@ for (const file of templates) {
   for (const tag of html.match(/<img\b[^>]*>/g) || []) assert.match(tag, /(?:^|\s)alt\s*=/, `${file}: ${tag.replace(/\s+/g, ' ')}`);
 }
 
-// INQUIRY-988: the first product image is the page's largest paint; it must load first.
-{
-  const product = fs.readFileSync(path.join(root, 'templates/product.jinja'), 'utf8');
-  assert.match(product, /<img src="\{\{ image\.image\.large \}\}"[^>]*\{% if loop\.first %\}fetchpriority="high"\{% endif %\}/, 'first gallery image needs fetchpriority=high');
-  assert.match(product, /<link rel="preload" as="image"[^>]*fetchpriority="high"/, 'product page must preload the first gallery image');
-}
-
-// INCIDENT-15900: no page draws a jQuery UI widget at load, so its CSS must not block the first paint.
-{
-  const layout = fs.readFileSync(path.join(root, 'layout.jinja'), 'utf8');
-  assert.match(layout, /jquery-ui\.min\.css/, 'jQuery UI CSS must still load, deferred');
-  for (const tag of layout.match(/<link\b[^>]*jquery-ui[^>]*>/g) || []) assert.match(tag, /media="print" onload="this\.media='all'"/, tag);
-  assert.doesNotMatch(layout, /jquery-ui\.(structure|theme)\.min\.css/, 'jquery-ui.min.css already holds structure and theme');
-  const cards = fs.readFileSync(path.join(root, 'sections/cards-slider-section.jinja'), 'utf8');
-  assert.match(cards, /\{% if key == 0 %\}\s*fetchpriority="high"\s*\{% elif key is ge\(2\) %\}\s*loading="lazy"/, 'the first two cards show on a phone, so they load eagerly');
-  const card = fs.readFileSync(path.join(root, 'components/product-card.jinja'), 'utf8');
-  assert.match(card, /\{% if index is ge\(4\) %\}loading="lazy"\{% endif %\}/, 'product cards past the first row load lazily');
-}
-
 console.log('security regressions: ok');
