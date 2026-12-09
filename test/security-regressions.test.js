@@ -60,4 +60,12 @@ for (const file of templates) {
   assert.match(card, /\{% if index is ge\(4\) %\}loading="lazy"\{% endif %\}/, 'product cards past the first row load lazily');
 }
 
+// Store 161753: a srcset width descriptor must equal its image's real width, or phones download a file twice too wide.
+{
+  const slider = fs.readFileSync(path.join(root, 'sections/main-slider.jinja'), 'utf8');
+  const pairs = [...slider.matchAll(/image_url\(slide\.image, w=(\d+)[^}]*\}\}\s*(\d+)w/g)];
+  assert.ok(pairs.length >= 5, 'main slider still offers a srcset');
+  for (const [, real, said] of pairs) assert.equal(said, real, `w=${real} is labelled ${said}w`);
+}
+
 console.log('security regressions: ok');
