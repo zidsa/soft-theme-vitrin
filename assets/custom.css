@@ -208,6 +208,10 @@
     height: auto;
 }
 
+.home-categories-section .category-item img {
+    aspect-ratio: auto 1 / 1;
+}
+
 .category-item h3, .card-item h3 {
     margin-top: 15px;
     font-size: 1.6rem;
