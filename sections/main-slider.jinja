@@ -17,20 +17,20 @@
                               {% if key == 0 %}
                                 fetchpriority="high"
                                 srcset="
-                                 {{ image_url(slide.image, w=620, q=85, f='auto') }} 320w,
-                                 {{ image_url(slide.image, w=960, q=85, f='auto') }} 480w,
-                                 {{ image_url(slide.image, w=1280, q=85, f='auto') }} 640w,
-                                 {{ image_url(slide.image, w=1920, q=85, f='auto') }} 960w,
-                                 {{ image_url(slide.image, w=2220, q=85, f='auto') }} 1110w,
+                                 {{ image_url(slide.image, w=620, q=85, f='auto') }} 620w,
+                                 {{ image_url(slide.image, w=960, q=85, f='auto') }} 960w,
+                                 {{ image_url(slide.image, w=1280, q=85, f='auto') }} 1280w,
+                                 {{ image_url(slide.image, w=1920, q=85, f='auto') }} 1920w,
+                                 {{ image_url(slide.image, w=2220, q=85, f='auto') }} 2220w,
                                 "
                                 src="{{ image_url(slide.image, w=2220, q=85, f='auto') }}"
                                   {% else %}
                                     data-srcset="
-                                 {{ image_url(slide.image, w=620, q=85, f='auto') }} 320w,
-                                 {{ image_url(slide.image, w=960, q=85, f='auto') }} 480w,
-                                 {{ image_url(slide.image, w=1280, q=85, f='auto') }} 640w,
-                                 {{ image_url(slide.image, w=1920, q=85, f='auto') }} 960w,
-                                 {{ image_url(slide.image, w=2220, q=85, f='auto') }} 1110w,
+                                 {{ image_url(slide.image, w=620, q=85, f='auto') }} 620w,
+                                 {{ image_url(slide.image, w=960, q=85, f='auto') }} 960w,
+                                 {{ image_url(slide.image, w=1280, q=85, f='auto') }} 1280w,
+                                 {{ image_url(slide.image, w=1920, q=85, f='auto') }} 1920w,
+                                 {{ image_url(slide.image, w=2220, q=85, f='auto') }} 2220w,
                                 "
                                     data-src="{{ image_url(slide.image, w=2220, q=85, f='auto') }}"
                               {% endif %}
