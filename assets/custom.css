@@ -231,8 +231,9 @@
     padding-left: 15px;
     padding-right: 15px;
 }
-.main-slider .slider-item {
-
+/* Before Slick starts every slide is stacked; show only the first so the page does not jump when it starts. */
+.main-slider:not(.slick-initialized) > .slider-item:not(:first-child) {
+    display: none;
 }
 
 .section-title {
