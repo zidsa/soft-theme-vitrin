@@ -71,4 +71,13 @@ for (const file of templates) {
   assert.match(slider, /\{% if key == 0 %\}\s*\{% if above_fold %\}fetchpriority="high"\{% else %\}loading="lazy"\{% endif %\}/, 'below-fold sliders must not compete with the first banner');
 }
 
+// Soft header a11y (Slack D0CRK2N3SCR 1796939324): icon-only header controls need a name, and no positive tabindex.
+{
+  const header = fs.readFileSync(path.join(root, 'components/header-search-header.jinja'), 'utf8');
+  assert.doesNotMatch(header, /tabindex="[1-9]/, 'a positive tabindex breaks the keyboard order');
+  for (const tag of header.match(/<(?:button|a)\b[^>]*>/g) || []) {
+    if (/goBack|openSlidingMenu|a-shopping-cart|href="\/cart" (?:aria-label|style)/.test(tag)) assert.match(tag, /aria-label="\{\{ _\(/, `needs a translated aria-label: ${tag}`);
+  }
+}
+
 console.log('security regressions: ok');
