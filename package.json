@@ -4,7 +4,8 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "test": "node test/security-regressions.test.js"
+        "test": "node test/security-regressions.test.js",
+        "test:slide-menu": "NODE_PATH=\"$(npm root -g)\" node test/slide-menu-focus.test.js"
     },
     "repository": {
         "type": "git",
