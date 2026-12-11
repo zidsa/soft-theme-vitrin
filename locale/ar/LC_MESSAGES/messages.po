@@ -52,6 +52,9 @@ msgstr "سيئ"
 msgid "Bank Accounts"
 msgstr "الحسابات البنكية"
 
+msgid "Back"
+msgstr "رجوع"
+
 msgid "Bank accounts for regular transfers"
 msgstr "الحسابات البنكية للتحويلات الاعتيادية"
 
@@ -245,6 +248,9 @@ msgstr "البريد"
 
 msgid "Make it a gift"
 msgstr "اجعلها هدية"
+
+msgid "Menu"
+msgstr "القائمة"
 
 msgid "Most popular"
 msgstr "الأكثر شيوعًا"
