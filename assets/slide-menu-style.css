@@ -28,6 +28,15 @@
 }
 
 .slide-menu .slide-menu__backlink {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
     text-transform: uppercase;
 }
 

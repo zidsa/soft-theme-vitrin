@@ -127,7 +127,7 @@
 
     <link rel="stylesheet" type="text/css" href="{{ 'slide-menu.css' | asset_url }}" />
 
-    <link rel="stylesheet" type="text/css" href="{{ 'slide-menu-style.css?v=1.16' | asset_url }}" />
+    <link rel="stylesheet" type="text/css" href="{{ 'slide-menu-style.css?v=1.17' | asset_url }}" />
 
     <link rel="stylesheet" href="{{ ('main.css?v=' ~ ver) | asset_url }}" />
 
@@ -200,10 +200,10 @@
     <div class="header">
         {% block header %}{% endblock %}
     </div>
-    <div class="main flex-grow-1 app-content"
+    <main class="main flex-grow-1 app-content"
             {% if settings.colors_background_image %} style="background-repeat: repeat; background-image: url('{{ settings.colors_background_image }}');" {% endif %}>
         {% block main_content %}{% endblock %}
-    </div>
+    </main>
     <div class="footer">
         {% block footer %}{% endblock %}
     </div>
@@ -222,7 +222,7 @@
 <script src="{{ 'bootstrap.min.js' | asset_url }}"></script>
 
 <script src="{{ 'slick.min.js' | asset_url }}"></script>
-<script src="{{ 'slide-menu.ie.js?v=1.06' | asset_url }}"></script>
+<script src="{{ 'slide-menu.ie.js?v=1.07' | asset_url }}"></script>
 
 <script type="text/javascript" src="{{ ('main.js?v=' ~ ver) | asset_url }}" defer></script>
 <script type="text/javascript" src="{{ ('bundle-offers.js?v=' ~ ver) | asset_url }}" defer></script>

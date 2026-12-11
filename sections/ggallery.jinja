@@ -41,7 +41,7 @@
           {% if settings.enable_custom_height %} style="height: {{ settings.custom_height }}px;" {% endif %}>
           <div class="box-1-1" style="height: 100%;">
             <div class="content">
-              <a href="{{ galler.url }}" style="width: 100%; height: 100%; display: block">
+              <a href="{{ galler.url }}" aria-label="{{ store.name }}" style="width: 100%; height: 100%; display: block">
                 <img style="width: 100%; height: 100%; object-fit: cover; border-radius: {{ settings.border_radius }}px;"
                      srcset="
                              {{ image_url(galler.image, w=400, q=85, f='auto') }} 200w,
