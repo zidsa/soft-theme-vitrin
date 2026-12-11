@@ -47,19 +47,19 @@
                             <div class="social-icons d-flex flex-wrap">
 
                                 {% if store.settings.contact.facebook %}
-                                    <a href="https://www.facebook.com/{{ store.settings.contact.facebook }}" target="_blank">
+                                    <a href="https://www.facebook.com/{{ store.settings.contact.facebook }}" aria-label="Facebook" target="_blank">
                                         <span class="icon-facebook-f d-flex align-items-center justify-content-center"></span>
                                     </a>
                                 {% endif %}
 
                                 {% if store.settings.contact.instagram %}
-                                    <a href="https://www.instagram.com/{{ store.settings.contact.instagram }}" target="_blank">
+                                    <a href="https://www.instagram.com/{{ store.settings.contact.instagram }}" aria-label="Instagram" target="_blank">
                                         <span class="icon-instagram d-flex align-items-center justify-content-center"></span>
                                     </a>
                                 {% endif %}
 
                                 {% if store.settings.contact.twitter %}
-                                    <a href="https://twitter.com/{{ store.settings.contact.twitter }}"
+                                    <a href="https://twitter.com/{{ store.settings.contact.twitter }}" aria-label="X (Twitter)"
                                        target="_blank">
                                         <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
                                              width="512.000000pt" height="512.000000pt"
@@ -83,31 +83,31 @@
                                 {% endif %}
 
                                 {% if store.settings.contact.snapchat %}
-                                    <a href="https://www.snapchat.com/add/{{ store.settings.contact.snapchat }}" target="_blank">
+                                    <a href="https://www.snapchat.com/add/{{ store.settings.contact.snapchat }}" aria-label="Snapchat" target="_blank">
                                         <span class="icon-snapchat-ghost d-flex align-items-center justify-content-center"></span>
                                     </a>
                                 {% endif %}
 
                                 {% if store.settings.contact.tiktok %}
-                                    <a href="https://www.tiktok.com/@{{ store.settings.contact.tiktok }}" target="_blank">
+                                    <a href="https://www.tiktok.com/@{{ store.settings.contact.tiktok }}" aria-label="TikTok" target="_blank">
                                         <span class="icon-tiktok d-flex align-items-center justify-content-center"></span>
                                     </a>
                                 {% endif %}
 
                                 {% if store.settings.contact.phone %}
-                                    <a href="tel:{{ store.settings.contact.phone }}" target="_blank">
+                                    <a href="tel:{{ store.settings.contact.phone }}" aria-label="{{ _("Call us") }}" target="_blank">
                                         <span class="icon-call d-flex align-items-center justify-content-center"></span>
                                     </a>
                                 {% endif %}
 
                                 {% if store.settings.contact.email %}
-                                    <a href="mailto:{{ store.settings.contact.email }}" target="_blank">
+                                    <a href="mailto:{{ store.settings.contact.email }}" aria-label="{{ _("Email us") }}" target="_blank">
                                         <span class="icon-envelope-secondary d-flex align-items-center justify-content-center"></span>
                                     </a>
                                 {% endif %}
 
                                 {% if store.settings.contact.website %}
-                                    <a href="{{ store.settings.contact.website }}" target="_blank">
+                                    <a href="{{ store.settings.contact.website }}" aria-label="{{ _("Website") }}" target="_blank">
                                         <span class="icon-globe-secondary d-flex align-items-center justify-content-center"></span>
                                     </a>
                                 {% endif %}
@@ -129,12 +129,12 @@
                 <div class="icons social-apps-icons d-flex flex-wrap align-items-center">
                     <div class="google-app-stores apps-social-icons d-flex justify-content-center">
                         {% if store.settings.general.one_signal.ios_app_id %}
-                            <a href="https://apps.apple.com/app/id{{ store.settings.general.one_signal.ios_app_id }}" target="_blank">
+                            <a href="https://apps.apple.com/app/id{{ store.settings.general.one_signal.ios_app_id }}" target="_blank" aria-label="{{ _("Download on the App Store") }}">
                                 <img src="{{ 'app-store.svg' | asset_url }}" loading="lazy" alt="" width="115" height="35">
                             </a>
                         {% endif %}
                         {% if store.settings.general.one_signal.android_package_name %}
-                            <a href="https://play.google.com/store/apps/details?id={{ store.settings.general.one_signal.android_package_name }}" target="_blank">
+                            <a href="https://play.google.com/store/apps/details?id={{ store.settings.general.one_signal.android_package_name }}" target="_blank" aria-label="{{ _("Get it on Google Play") }}">
                                 <img src="{{ 'google-play.svg' | asset_url }}" loading="lazy" alt="" width="115" height="35">
                             </a>
                         {% endif %}
@@ -144,14 +144,14 @@
                 <div class="icons">
                     <div class="logistics-pay-icons d-flex flex-wrap justify-content-center">
                         {% for shipping_method in store.settings.checkout.shipping_methods %}
-                            <a href="/shipping-and-payment">
+                            <a href="/shipping-and-payment" aria-label="{{ _("Payment and Delivery Options") }}">
                                 <img src="{{ image_url(shipping_method.icon, h=80, q=85) }}" loading="lazy" alt="" height="21">
                             </a>
                         {% endfor %}
 
 
                         {% for payment_method in store.settings.checkout.payment_methods %}
-                            <a href="/shipping-and-payment">
+                            <a href="/shipping-and-payment" aria-label="{{ _("Payment and Delivery Options") }}">
                                 <img src="{{ image_url(payment_method.icon, h=80, q=85) }}" loading="lazy" alt="" height="21">
                             </a>
                         {% endfor %}
@@ -172,7 +172,7 @@
             <div class="vat-crn-sections py-4 d-flex flex-row flex-wrap justify-content-end align-items-center">
                 {% if store.settings.general.tax_settings.is_certificate_visible %}
                     <div class="vat-icon">
-                        <a {% if store.settings.general.tax_settings.tax_registration_certificate %}href="{{ store.settings.general.tax_settings.tax_registration_certificate }}"  target="_blank"{% endif %} >
+                        <a aria-label="{{ _("VAT registration certificate") }}" {% if store.settings.general.tax_settings.tax_registration_certificate %}href="{{ store.settings.general.tax_settings.tax_registration_certificate }}"  target="_blank"{% endif %} >
                             <img src="{{ 'vat-certificate.png' | asset_url }}" loading="lazy" alt="" width="auto" height="40">
                         </a>
                     </div>
@@ -181,7 +181,7 @@
                 {% if store.settings.contact.business_center %}
                     <div class="maroof-icon" style="text-align: center;">
                         <a href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/{{ store.settings.contact.business_center }}" target="_blank">
-                            <img src="{{ 'business_center.png' | asset_url }}" loading="lazy" alt="" width="auto" height="30">
+                            <img src="{{ 'business_center.png' | asset_url }}" loading="lazy" alt="{{ _("Commercial registration") }}" width="auto" height="30">
                             <div class="footer-theme-text-for-primary-bg">{{ store.settings.contact.business_center }}</div>
                         </a>
                     </div>

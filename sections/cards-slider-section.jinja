@@ -13,7 +13,7 @@
                         {% set key=loop.index0 %}
                         <div class="card-col">
                             <div class="card-item">
-                                <a href="{{ card.url }}">
+                                <a href="{{ card.url }}"{% if not card.title %} aria-label="{{ store.name }}"{% endif %}>
                                     <img
                                             {% if key == 0 %}
                                                 fetchpriority="high"
