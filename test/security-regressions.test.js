@@ -66,6 +66,9 @@ for (const file of templates) {
   const pairs = [...slider.matchAll(/image_url\(slide\.image, w=(\d+)[^}]*\}\}\s*(\d+)w/g)];
   assert.ok(pairs.length >= 5, 'main slider still offers a srcset');
   for (const [, real, said] of pairs) assert.equal(said, real, `w=${real} is labelled ${said}w`);
+  assert.equal(pairs.filter(([, w]) => w === '750').length, 2, 'a 412px phone at DPR 1.75 needs a ~721w candidate, not 960w');
+  assert.match(slider, /\{% set above_fold = settings\.order is not defined or settings\.order <= 2 %\}/, 'only the first sections are above the fold');
+  assert.match(slider, /\{% if key == 0 %\}\s*\{% if above_fold %\}fetchpriority="high"\{% else %\}loading="lazy"\{% endif %\}/, 'below-fold sliders must not compete with the first banner');
 }
 
 console.log('security regressions: ok');
