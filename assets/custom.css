@@ -100,6 +100,13 @@
     margin-right: 20px;
 }
 
+.sm-search-icon {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
 .icon-menu-top {
     margin-right: 10px !important;
 }
@@ -137,6 +144,8 @@
 }
 
 .sm-search-div.show {
+    /* visibility must flip at once on open so the input can take focus; the slide still animates */
+    transition: transform .3s ease;
     visibility: visible;
     transform: translateY(0%);
     -webkit-transform:translate3d(0,0,0);

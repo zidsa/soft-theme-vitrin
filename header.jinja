@@ -15,7 +15,7 @@
         {% set header_settings=settings %}{% include 'components/header-search-header.jinja' %}
     </div>
     <div style="position: relative; z-index: -1">
-        <div class="sm-search-div">
+        <div class="sm-search-div" id="sm-search-div">
           <div class="autocomplete" style="position: relative">
             <input type="text"
                    data-cat-id="{{ category.id if category is defined else '' }}"

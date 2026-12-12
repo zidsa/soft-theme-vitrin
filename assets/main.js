@@ -503,7 +503,16 @@ function clearFilters() {
 }
 
 $('.sm-search-icon').click(function () {
-  $('.sm-search-div').toggleClass('show');
+  const open = $('.sm-search-div').toggleClass('show').hasClass('show');
+  $(this).attr('aria-expanded', open);
+  if (open) $('.sm-search-div .search-input-input').trigger('focus');
+});
+
+$(document).on('keydown', function (e) {
+  if (e.key === 'Escape' && $('.sm-search-div').hasClass('show')) {
+    $('.sm-search-div').removeClass('show');
+    $('.sm-search-icon').attr('aria-expanded', false).trigger('focus');
+  }
 });
 
 $('#filters-form-collapse-sm').on('hidden.bs.collapse', function () {
@@ -579,7 +588,7 @@ $(window).resize(function () {
   fixMenu();
 });
 
-$('.search-input-input').on('keyup', function (e) {
+$('.search-input-input').on('keydown', function (e) {
   if (e.key === 'Enter' || e.keyCode === 13) {
     window.location.href = '/products?q=' + encodeURI(this.value);
   }

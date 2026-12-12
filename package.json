@@ -4,7 +4,7 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "test": "node test/security-regressions.test.js"
+        "test": "node test/security-regressions.test.js && node test/mobile-search-a11y.test.js"
     },
     "repository": {
         "type": "git",
