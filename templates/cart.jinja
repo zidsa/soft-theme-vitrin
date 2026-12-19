@@ -380,6 +380,7 @@
                 $('.cart-products-with-totals').addClass('d-none');
                 $('.cart-empty').removeClass('d-none');
                 $('.cart-header-total').text('');
+                setCartTotalAndBadge(cart);
                 return;
             }else{
                 $('.cart-products-with-totals').removeClass('d-none');
