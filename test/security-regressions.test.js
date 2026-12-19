@@ -74,6 +74,62 @@ for (const file of templates) {
   vm.runInNewContext(body + '; cartProductsHtmlChanged("", { products_count: 0, cart_items_quantity: 0, products: [] });', ctx);
   assert.equal(badgeCalls.length, 1, 'empty cart must refresh the header badge');
   assert.equal(badgeCalls[0].cart_items_quantity, 0);
+  vm.runInNewContext(body + '; cartProductsHtmlChanged("", { products_count: 3, cart_items_quantity: 3, products: [] });', ctx);
+  assert.equal(badgeCalls.length, 2, 'nonempty cart must refresh the header badge');
+  assert.equal(badgeCalls[1].cart_items_quantity, 3);
+}
+
+// Store 161753: a srcset width descriptor must equal its image's real width, or phones download a file twice too wide.
+{
+  const slider = fs.readFileSync(path.join(root, 'sections/main-slider.jinja'), 'utf8');
+  const pairs = [...slider.matchAll(/image_url\(slide\.image, w=(\d+)[^}]*\}\}\s*(\d+)w/g)];
+  assert.ok(pairs.length >= 5, 'main slider still offers a srcset');
+  for (const [, real, said] of pairs) assert.equal(said, real, `w=${real} is labelled ${said}w`);
+  assert.equal(pairs.filter(([, w]) => w === '750').length, 2, 'a 412px phone at DPR 1.75 needs a ~721w candidate, not 960w');
+  assert.match(slider, /\{% set above_fold = settings\.order is not defined or settings\.order <= 2 %\}/, 'only the first sections are above the fold');
+  assert.match(slider, /\{% if key == 0 %\}\s*\{% if above_fold %\}fetchpriority="high"\{% else %\}loading="lazy"\{% endif %\}/, 'below-fold sliders must not compete with the first banner');
+}
+
+// Soft header a11y (Slack D0CRK2N3SCR 1796939324): icon-only header controls need a name, and no positive tabindex.
+{
+  const header = fs.readFileSync(path.join(root, 'components/header-search-header.jinja'), 'utf8');
+  assert.doesNotMatch(header, /tabindex="[1-9]/, 'a positive tabindex breaks the keyboard order');
+  for (const tag of header.match(/<(?:button|a)\b[^>]*>/g) || []) {
+    if (/goBack|openSlidingMenu|a-shopping-cart|href="\/cart" (?:aria-label|style)/.test(tag)) assert.match(tag, /aria-label="\{\{ _\(/, `needs a translated aria-label: ${tag}`);
+  }
+}
+
+{
+  // Soft a11y follow-up (Slack D0CRK2N3SCR 1796939324): slide-menu back links, home link names, main landmark.
+  const read = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  const fails = [];
+  const check = (ok, msg) => { if (!ok) fails.push(msg); };
+
+  check(/(\w+)=document\.createElement\("button"\);\1\.type="button",\1\.innerHTML=e\+n\+i/.test(read('assets/slide-menu.ie.js')),
+    'assets/slide-menu.ie.js: slide-menu back link must be a <button type="button">, not an <a> with no href');
+
+  const layout = read('layout.jinja');
+  check(/<main class="main flex-grow-1 app-content"/.test(layout) && (layout.match(/<main\b/g) || []).length === 1 && (layout.match(/<\/main>/g) || []).length === 1,
+    'layout.jinja: page content must sit in exactly one <main> landmark');
+
+  let depth = 0, nested = false;
+  for (const t of read('components/product-card.jinja').match(/<a\b|<\/a>/g)) { depth += t === '</a>' ? -1 : 1; nested ||= depth > 1; }
+  check(!nested, 'components/product-card.jinja: a link is nested inside the card link (browser splits it into empty links)');
+
+  check(/<a href="[^"]*"\{% if not \(slide\.title or slide\.des or \(slide\.display_button and slide\.button_text\)\) %\} aria-label="\{\{ store\.name \}\}"\{% endif %\}/.test(read('sections/main-slider.jinja')),
+    'sections/main-slider.jinja: a slide link with no title, text or button needs the store name as its label (and only then)');
+  check(/<a href="\{\{ galler\.url \}\}" aria-label="\{\{ store\.name \}\}"/.test(read('sections/ggallery.jinja')),
+    'sections/ggallery.jinja: image-only gallery link needs a name');
+  check(/<a href="\{\{ card\.url \}\}"\{% if not card\.title %\} aria-label="\{\{ store\.name \}\}"\{% endif %\}>/.test(read('sections/cards-slider-section.jinja')),
+    'sections/cards-slider-section.jinja: a card link with no title needs the store name as its label (and only then)');
+
+  for (const f of ['components/product-card.jinja', 'components/footer-store-section.jinja', 'sections/ggallery.jinja', 'sections/main-slider.jinja', 'sections/cards-slider-section.jinja']) {
+    for (const [, open, , inner] of Array.from(read(f).matchAll(/(<(a|button)\b[^>]*>)([\s\S]*?)<\/\2>/g))) {
+      const text = inner.replace(/\{#[\s\S]*?#\}/g, '').replace(/<img\b[^>]*\balt="[^"]+"[^>]*>/g, 'IMG').replace(/<[^>]+>|\{%[\s\S]*?%\}/g, '').trim();
+      if (!text) check(/aria-label="/.test(open), `${f}: needs an aria-label: ${open.replace(/\s+/g, ' ').slice(0, 140)}`);
+    }
+  }
+  assert.deepEqual(fails, [], `soft a11y follow-up:\n- ${fails.join('\n- ')}`);
 }
 
 console.log('security regressions: ok');

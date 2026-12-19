@@ -15,10 +15,10 @@
     {% if store.settings.products.wishlist_enabled == true %}
       <span class="add-to-wishlist" data-wishlist-id="{{ product.id }}">
         <span zid-visible-customer="true">
-            <button zid-visible-wishlist="{{ product.id }}" data-wishlist-product-id="{{ product.id }}" class="icon-heart-mask filled"></button>
-            <button zid-hidden-wishlist="{{ product.id }}" data-wishlist-product-id="{{ product.id }}" class="icon-heart-mask"></button>
+            <button aria-label="{{ _("Add to wishlist") }}" zid-visible-wishlist="{{ product.id }}" data-wishlist-product-id="{{ product.id }}" class="icon-heart-mask filled"></button>
+            <button aria-label="{{ _("Add to wishlist") }}" zid-hidden-wishlist="{{ product.id }}" data-wishlist-product-id="{{ product.id }}" class="icon-heart-mask"></button>
         </span>
-        <a zid-visible-guest="true" class="icon-heart-mask" href="/auth/login?redirect_to={{ session.url.path }}" onclick="event.preventDefault(); handleLoginAction('', false); return false;"></a>
+        <a aria-label="{{ _("Add to wishlist") }}" zid-visible-guest="true" class="icon-heart-mask" href="/auth/login?redirect_to={{ session.url.path }}" onclick="event.preventDefault(); handleLoginAction('', false); return false;"></a>
         <img alt="" class="loader d-none" src="{{ 'spinner.gif' | asset_url }}" width="20" height="20"/>
       </span>
     {% endif %}
@@ -84,6 +84,7 @@
             {% endif %}
 
         </div>
+    </a>
 
         <div class="product-card-footer" style="text-align: center">
             {% if has_preorder %}
@@ -108,7 +109,5 @@
             </a>
             {% endif %}
         </div>
-
-    </a>
 </div>
 {% endif %}

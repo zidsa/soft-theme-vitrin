@@ -4,12 +4,12 @@
             <div class="d-flex align-items-center bd-highlight header-logo">
 
                 {% if template != 'home' %}
-                    <button onclick="goBack()" class="ic-menu-back d-block d-lg-none" type="button", style="all: unset; cursor: pointer;">
+                    <button onclick="goBack()" aria-label="{{ _("Back") }}" class="ic-menu-back d-block d-lg-none" type="button", style="all: unset; cursor: pointer;">
                         <span style="font-weight: bold" class="{% if session.lang == 'ar' %}icon-arrow-right{% else %}icon-arrow-left{% endif %} header-theme-icon-primary"></span>
                     </button>
                 {% endif %}
 
-                <button onclick="openSlidingMenu()" class="ic menu icon-menu-top d-block d-lg-none" type="button" tabindex="1",   style="all: unset; cursor: pointer;">
+                <button onclick="openSlidingMenu()" class="ic menu icon-menu-top d-block d-lg-none" type="button" aria-label="{{ _("Menu") }}"   style="all: unset; cursor: pointer;">
                     <span class="icon-menu_open_black_24dp-1 header-theme-icon-primary"></span>
                 </button>
 
@@ -65,12 +65,12 @@
                 </div>
                 {% endif %}
                 <div class="d-none d-lg-block">
-                    <a href="/cart" style="color: inherit">
+                    <a href="/cart" aria-label="{{ _("Cart") }}" style="color: inherit">
                         <h3 class="cart-header-total"></h3>
                     </a>
                 </div>
                 <div style="position: relative">
-                    <a class="a-shopping-cart" href="{{ url_for('cart_page') }}" style="color: inherit">
+                    <a class="a-shopping-cart" aria-label="{{ _("Cart") }}" href="{{ url_for('cart_page') }}" style="color: inherit">
                         <span class="icon-shopping_cart_black_36dp-1-1 header-theme-icon-primary"><span class="path1"></span><span class="path2"></span></span>
                         <span class="cart-badge d-none"></span>
                     </a>

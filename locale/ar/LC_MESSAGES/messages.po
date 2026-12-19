@@ -52,6 +52,9 @@ msgstr "سيئ"
 msgid "Bank Accounts"
 msgstr "الحسابات البنكية"
 
+msgid "Back"
+msgstr "رجوع"
+
 msgid "Bank accounts for regular transfers"
 msgstr "الحسابات البنكية للتحويلات الاعتيادية"
 
@@ -245,6 +248,9 @@ msgstr "البريد"
 
 msgid "Make it a gift"
 msgstr "اجعلها هدية"
+
+msgid "Menu"
+msgstr "القائمة"
 
 msgid "Most popular"
 msgstr "الأكثر شيوعًا"
@@ -598,3 +604,27 @@ msgstr "جميع المنتجات"
 
 msgid "All Categories"
 msgstr "جميع التصنيفات"
+
+msgid "Add to wishlist"
+msgstr "أضف إلى المفضلة"
+
+msgid "Call us"
+msgstr "اتصل بنا"
+
+msgid "Email us"
+msgstr "راسلنا"
+
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+msgid "Download on the App Store"
+msgstr "حمّله من App Store"
+
+msgid "Get it on Google Play"
+msgstr "احصل عليه من Google Play"
+
+msgid "VAT registration certificate"
+msgstr "شهادة التسجيل في ضريبة القيمة المضافة"
+
+msgid "Commercial registration"
+msgstr "السجل التجاري"
