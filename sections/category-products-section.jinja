@@ -21,7 +21,7 @@
 
                 {% if settings.display_more %}
                     <div class="text-center mt-5 category-products-display-more-section">
-                        <a href="/categories/{{ safeget(settings, "category.id") }}/{{ safeget(settings, "category.slug" ) }}"
+                        <a href="{{ url_for('category_details', category_id=safeget(settings, "category.id"), slug=safeget(settings, "category.slug") or safeget(settings, "category.id")) }}"
                            class="more-button btn btn-outline-primary theme-text-primary theme-border-primary">{{ settings.more_text }}</a>
                     </div>
                 {% endif %}
