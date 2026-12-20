@@ -12,7 +12,7 @@
                     {% for categoryItem in safeget(settings, "categories", []) %}
                         <div class="cat-col">
                             <div class="category-item">
-                                <a href="/categories/{{ categoryItem.category.id }}/{{ categoryItem.category.slug }}">
+                                <a href="{{ url_for('category_details', category_id=categoryItem.category.id, slug=categoryItem.category.slug or categoryItem.category.id) }}">
 
                                     <img
                                             {% if categoryItem.category.image %}

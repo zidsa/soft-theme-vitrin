@@ -45,7 +45,7 @@
                                 {% for categoryItem in category.sub_categories %}
                                     <div class="cat-col">
                                         <div class="category-item">
-                                            <a href="/categories/{{ categoryItem.id }}/{{ categoryItem.slug }}">
+                                            <a href="{{ url_for('category_details', category_id=categoryItem.id, slug=categoryItem.slug or categoryItem.id) }}">
 
                                                 <img
                                                         {% if categoryItem.image %}
