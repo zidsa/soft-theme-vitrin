@@ -111,6 +111,14 @@
             "ar": "ارفع صورة بحجم 750 * 750 ",
             "en": "This is an info text sample here"
           }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "اسم الصورة",
+            "en": "Image name"
+          }
         }
       ]
     }
