@@ -119,8 +119,8 @@ for (const file of templates) {
   check(/<a href="[^"]*"\{% if not \(slide\.title or slide\.des or \(slide\.display_button and slide\.button_text\)\) %\} aria-label="\{\{ store\.name \}\}"\{% endif %\}/.test(read('sections/main-slider.jinja')),
     'sections/main-slider.jinja: a slide link with no title, text or button needs the store name as its label (and only then)');
   // INQUIRY-1169: the merchant names each gallery link; the store name is only the fallback.
-  check(/<a href="\{\{ galler\.url \}\}" aria-label="\{\{ galler\.title or store\.name \}\}"/.test(read('sections/ggallery.jinja')),
-    'sections/ggallery.jinja: a gallery link is named by its item title, else the store name');
+  check(/<a href="\{\{ galler\.url \}\}" aria-label="\{\{ \(galler\.title or store\.name\) \| e \}\}"/.test(read('sections/ggallery.jinja')),
+    'sections/ggallery.jinja: a gallery link is named by its escaped item title, else the store name (autoescape is off, so a quote in the title must not end the attribute)');
   check(JSON.parse(read('sections/ggallery.schema.json')).settings.find((s) => s.id === 'gallery').settings.some((s) => s.id === 'title' && s.type === 'text'),
     'sections/ggallery.schema.json: each gallery item needs an optional text title');
   check(/<a href="\{\{ card\.url \}\}"\{% if not card\.title %\} aria-label="\{\{ store\.name \}\}"\{% endif %\}>/.test(read('sections/cards-slider-section.jinja')),
