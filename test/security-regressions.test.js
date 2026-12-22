@@ -48,6 +48,13 @@ for (const file of templates) {
   assert.match(product, /<link rel="preload" as="image"[^>]*fetchpriority="high"/, 'product page must preload the first gallery image');
 }
 
+// INCIDENT-16072: thumbnails are display:none on mobile; lazy images there are never fetched.
+{
+  const product = fs.readFileSync(path.join(root, 'templates/product.jinja'), 'utf8');
+  assert.match(product, /<img [^>]*src="\{\{ image\.image\.medium \}\}"[^>]*loading="lazy"/, 'server thumbnail img must be lazy');
+  assert.match(product, /thumbImage\.loading = 'lazy';[\s\S]*thumbImage\.src = /, 'rebuilt thumbnail must be lazy before src is set');
+}
+
 // INCIDENT-15900: no page draws a jQuery UI widget at load, so its CSS must not block the first paint.
 {
   const layout = fs.readFileSync(path.join(root, 'layout.jinja'), 'utf8');
