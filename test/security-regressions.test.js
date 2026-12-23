@@ -41,6 +41,11 @@ for (const file of templates) {
   for (const tag of html.match(/<img\b[^>]*>/g) || []) assert.match(tag, /(?:^|\s)alt\s*=/, `${file}: ${tag.replace(/\s+/g, ' ')}`);
 }
 
+// HubSpot 53193807277: footer badges and payment/shipping logos carry meaning, so they need real alt text.
+for (const tag of fs.readFileSync(path.join(root, 'components/footer-store-section.jinja'), 'utf8').match(/<img\b[^>]*>/g)) {
+  assert.doesNotMatch(tag, /\balt=""/, `components/footer-store-section.jinja: ${tag.replace(/\s+/g, ' ')}`);
+}
+
 // INQUIRY-988: the first product image is the page's largest paint; it must load first.
 {
   const product = fs.readFileSync(path.join(root, 'templates/product.jinja'), 'utf8');

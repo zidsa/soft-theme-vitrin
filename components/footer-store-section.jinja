@@ -130,12 +130,12 @@
                     <div class="google-app-stores apps-social-icons d-flex justify-content-center">
                         {% if store.settings.general.one_signal.ios_app_id %}
                             <a href="https://apps.apple.com/app/id{{ store.settings.general.one_signal.ios_app_id }}" target="_blank" aria-label="{{ _("Download on the App Store") }}">
-                                <img src="{{ 'app-store.svg' | asset_url }}" loading="lazy" alt="" width="115" height="35">
+                                <img src="{{ 'app-store.svg' | asset_url }}" loading="lazy" alt="{{ _("Download on the App Store") }}" width="115" height="35">
                             </a>
                         {% endif %}
                         {% if store.settings.general.one_signal.android_package_name %}
                             <a href="https://play.google.com/store/apps/details?id={{ store.settings.general.one_signal.android_package_name }}" target="_blank" aria-label="{{ _("Get it on Google Play") }}">
-                                <img src="{{ 'google-play.svg' | asset_url }}" loading="lazy" alt="" width="115" height="35">
+                                <img src="{{ 'google-play.svg' | asset_url }}" loading="lazy" alt="{{ _("Get it on Google Play") }}" width="115" height="35">
                             </a>
                         {% endif %}
                     </div>
@@ -145,14 +145,14 @@
                     <div class="logistics-pay-icons d-flex flex-wrap justify-content-center">
                         {% for shipping_method in store.settings.checkout.shipping_methods %}
                             <a href="/shipping-and-payment" aria-label="{{ _("Payment and Delivery Options") }}">
-                                <img src="{{ image_url(shipping_method.icon, h=80, q=85) }}" loading="lazy" alt="" height="21">
+                                <img src="{{ image_url(shipping_method.icon, h=80, q=85) }}" loading="lazy" alt="{{ shipping_method.name | e }}" height="21">
                             </a>
                         {% endfor %}
 
 
                         {% for payment_method in store.settings.checkout.payment_methods %}
                             <a href="/shipping-and-payment" aria-label="{{ _("Payment and Delivery Options") }}">
-                                <img src="{{ image_url(payment_method.icon, h=80, q=85) }}" loading="lazy" alt="" height="21">
+                                <img src="{{ image_url(payment_method.icon, h=80, q=85) }}" loading="lazy" alt="{{ payment_method.name | e }}" height="21">
                             </a>
                         {% endfor %}
 
@@ -173,7 +173,7 @@
                 {% if store.settings.general.tax_settings.is_certificate_visible %}
                     <div class="vat-icon">
                         <a aria-label="{{ _("VAT registration certificate") }}" {% if store.settings.general.tax_settings.tax_registration_certificate %}href="{{ store.settings.general.tax_settings.tax_registration_certificate }}"  target="_blank"{% endif %} >
-                            <img src="{{ 'vat-certificate.png' | asset_url }}" loading="lazy" alt="" width="auto" height="40">
+                            <img src="{{ 'vat-certificate.png' | asset_url }}" loading="lazy" alt="{{ _("VAT registration certificate") }}" width="auto" height="40">
                         </a>
                     </div>
                 {% endif %}
