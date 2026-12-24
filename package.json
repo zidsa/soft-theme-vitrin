@@ -4,7 +4,7 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "test": "node test/security-regressions.test.js && node test/categories-breadcrumb-i18n.test.js && node test/localized-links.test.js",
+        "test": "node test/security-regressions.test.js && node test/categories-breadcrumb-i18n.test.js && node test/localized-links.test.js && node test/pagination-edge-links.test.js",
         "test:slide-menu": "NODE_PATH=\"$(npm root -g)\" node test/slide-menu-focus.test.js"
     },
     "repository": {
