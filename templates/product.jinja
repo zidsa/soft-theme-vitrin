@@ -6,7 +6,7 @@
     {% if product and product.selected_product.media %}
     <link rel="preload" as="image" href="{{ product.selected_product.media[0].image.large }}" fetchpriority="high">
     {% endif %}
-    <link rel="stylesheet" type="text/css" href="{{ 'ekko-lightbox.css' | asset_url }}" />
+    <link rel="stylesheet" type="text/css" href="{{ 'ekko-lightbox.css' | asset_url }}" media="print" onload="this.media='all'" />
 
     <link rel="stylesheet" type="text/css" href="{{ ('product-details.css?v=' ~ ver)  | asset_url }}" />
 
