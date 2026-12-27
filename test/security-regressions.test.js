@@ -72,6 +72,14 @@ for (const tag of fs.readFileSync(path.join(root, 'components/footer-store-secti
   assert.match(card, /\{% if index is ge\(4\) %\}loading="lazy"\{% endif %\}/, 'product cards past the first row load lazily');
 }
 
+// rkiza.com PageSpeed: ekko-lightbox.css only styles the fullscreen modal opened on click, so it must not block the product page's first paint.
+{
+  const product = fs.readFileSync(path.join(root, 'templates/product.jinja'), 'utf8');
+  const tags = product.match(/<link\b[^>]*ekko-lightbox\.css[^>]*>/g) || [];
+  assert.ok(tags.length, 'ekko-lightbox.css must still load, deferred');
+  for (const tag of tags) assert.match(tag, /media="print" onload="this\.media='all'"/, tag);
+}
+
 // Removing the last cart item must refresh the header badge, not only show the empty state.
 {
   const vm = require('node:vm');
