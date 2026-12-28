@@ -438,7 +438,7 @@
                 </section>
             {% endif %}
 
-            {% if product.has_variants %}
+            {% if product.has_variants and settings.product_page_show_options_table != false %}
                 <section class="product-selection mt-5">
                     <div>
                         <div class="d-flex align-items-center">
