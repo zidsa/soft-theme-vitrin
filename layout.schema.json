@@ -326,6 +326,25 @@
           ]
         }
       ]
+    },
+    {
+      "id": "product_page",
+      "icon": "fa fa-shopping-bag",
+      "name": {
+        "ar": "صفحة المنتج",
+        "en": "Product page"
+      },
+      "settings": [
+        {
+          "id": "show_options_table",
+          "type": "checkbox",
+          "label": {
+            "ar": "إظهار جدول خيارات المنتج",
+            "en": "Show product options table"
+          },
+          "default": true
+        }
+      ]
     }
   ]
 }

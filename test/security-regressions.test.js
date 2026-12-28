@@ -155,4 +155,13 @@ for (const tag of fs.readFileSync(path.join(root, 'components/footer-store-secti
   assert.deepEqual(fails, [], `soft a11y follow-up:\n- ${fails.join('\n- ')}`);
 }
 
+// REQUEST-248: the merchant can hide the product options table; a store that never saved the setting keeps it.
+{
+  const product = fs.readFileSync(path.join(root, 'templates/product.jinja'), 'utf8');
+  assert.match(product, /\{% if product\.has_variants and settings\.product_page_show_options_table != false %\}\s*<section class="product-selection/, 'options table must be guarded by product_page_show_options_table');
+  const group = JSON.parse(fs.readFileSync(path.join(root, 'layout.schema.json'), 'utf8')).groups.find((g) => g.id === 'product_page');
+  const setting = group?.settings.find((s) => s.id === 'show_options_table');
+  assert.deepEqual(setting && [setting.type, setting.default], ['checkbox', true], 'layout.schema.json needs product_page.show_options_table checkbox, default true');
+}
+
 console.log('security regressions: ok');
