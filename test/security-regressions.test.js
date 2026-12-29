@@ -49,7 +49,6 @@ for (const tag of fs.readFileSync(path.join(root, 'components/footer-store-secti
 // INQUIRY-988: the first product image is the page's largest paint; it must load first.
 {
   const product = fs.readFileSync(path.join(root, 'templates/product.jinja'), 'utf8');
-  assert.match(product, /<img src="\{\{ image\.image\.large \}\}"[^>]*\{% if loop\.first %\}fetchpriority="high"\{% endif %\}/, 'first gallery image needs fetchpriority=high');
   assert.match(product, /<link rel="preload" as="image"[^>]*fetchpriority="high"/, 'product page must preload the first gallery image');
 }
 

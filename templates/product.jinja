@@ -55,7 +55,7 @@
                                                                     <div class="content">
                                                                         <a class="image-link"
                                                                            style="display:block; width: 100%; height: 100%;">
-                                                                            <img src="{{ image.image.large }}" {% if loop.first %}fetchpriority="high"{% endif %} class="carousel-img" alt="{{ (image.alt_text or product.name) | e }}">
+                                                                            <img {% if loop.first %}src="{{ image.image.large }}" fetchpriority="high"{% else %}data-lazy="{{ image.image.large }}"{% endif %} class="carousel-img" alt="{{ (image.alt_text or product.name) | e }}">
                                                                             {% if image.provider and image.link %}
                                                                                 <img id="main-video-icon"
                                                                                   class="play-icon"
@@ -1117,7 +1117,8 @@
                         prImage.image && prImage.image.large ? prImage.image.large : '',
                         false
                     );
-                    if (fullSizeUrl) image.src = fullSizeUrl;
+                    if (fullSizeUrl && z > 0) image.dataset.lazy = fullSizeUrl;
+                    else if (fullSizeUrl) image.src = fullSizeUrl;
                     imageLink.appendChild(image);
 
                     if (prImage.provider && prImage.link) {
@@ -1327,6 +1328,7 @@
             $slick('#product-images-slick').slick({
                 infinite: false,
                 autoplay: false,
+                lazyLoad: 'anticipated',
                 arrows: (productImages.length > 1),
                 dots: (productImages.length > 1),
                 appendDots: $slick('.product-images-carousel'),
