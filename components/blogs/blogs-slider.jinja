@@ -47,8 +47,13 @@ Props:
     </section>
     <script>
         (function () {
-        var $slider = $(document.getElementById(String({{ carousel_id | tojson }})));
         window.addEventListener("load", function () {
+            var $slider = $(document.getElementById(String({{ carousel_id | tojson }})));
+            $(window).on('resize', function () {
+                if ($slider.hasClass('slick-initialized')) {
+                    $slider.slick('setPosition');
+                }
+            });
             if (!$slider.length || $slider.hasClass('slick-initialized')) {
                 $slider.removeClass('loading');
                 return;
@@ -98,11 +103,6 @@ Props:
               ]
             });
             $slider.removeClass('loading');
-        });
-        $(window).on('resize', function () {
-            if ($slider.hasClass('slick-initialized')) {
-                $slider.slick('setPosition');
-            }
         });
         })();
     </script>
